@@ -196,6 +196,19 @@ describe('ep_markdown export (issue #156)', function () {
       assert.ok(toMarkdown([['s\n', [['strikethrough', 'true']]]]).includes('~~s~~'));
     });
 
+    it('exports underline as inline <u> HTML and round-trips (issue #228)', function () {
+      const md = toMarkdown([['underlined\n', [['underline', 'true']]]]);
+      assert.ok(md.includes('<u>underlined</u>'), md);
+      assert.ok(!md.includes('[]'), md);
+      assert.equal(toHtml(md).trim(), '<p><u>underlined</u></p>');
+    });
+
+    it('exports nested bold and underline cleanly', function () {
+      const md = toMarkdown([['both\n', [['bold', 'true'], ['underline', 'true']]]]);
+      assert.ok(md.includes('**<u>both</u>**'), md);
+      assert.equal(toHtml(md).trim(), '<p><strong><u>both</u></strong></p>');
+    });
+
     it('exports a heading', function () {
       const md = toMarkdown([['*', [['heading', 'h2']]], ['Title\n', []]]);
       assert.ok(md.includes('## Title'), md);
