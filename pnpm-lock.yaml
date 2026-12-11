@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ep_plugin_helpers:
-        specifier: ^0.6.12
-        version: 0.6.12(supports-color@7.2.0)
+        specifier: ^0.6.13
+        version: 0.6.13(supports-color@7.2.0)
       express-rate-limit:
         specifier: ^8.0.0 || ^7.0.0
         version: 8.7.5(express@5.3.0(supports-color@7.2.0))(supports-color@7.2.0)
@@ -318,8 +318,8 @@ packages:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
     engines: {node: '>= 0.4'}
 
-  array-includes@3.2.0:
-    resolution: {integrity: sha512-VXY5eFRarnXcYxwBjJzPmEhH55+rmP79/+ueDhi0F+TuqfHCItagIHqxeUZrmgrOPa31QTh9H85DjX3FfJ0FTg==}
+  array-includes@3.2.1:
+    resolution: {integrity: sha512-3/zQwkimM59S0dY6QQ+OUw+vrmarJifYz7gSXHY831R7WyWF7rJ4xvzuEL7cj2KEczv4vCtFQNZeThPDmAo02w==}
     engines: {node: '>= 0.4'}
 
   array.prototype.findlastindex@1.2.6:
@@ -489,8 +489,8 @@ packages:
     resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
     engines: {node: '>=20.19.0'}
 
-  ep_plugin_helpers@0.6.12:
-    resolution: {integrity: sha512-77SMrvo02VXm6gV0rZcF4dyCdLREdzRsKiqyQMoUp5LuAjhAjMvDZtZUizGHVGK4o1+j/jlpm88Jbd4rsEBNJQ==}
+  ep_plugin_helpers@0.6.13:
+    resolution: {integrity: sha512-KWj6aY5bY9Ycl0qHH3MFSzqGOqRPz7abMIAnNfU/QAiRVQL9tSCgMa7QmS+PcqHl2gipZisjSfQ0s5nm8QplTQ==}
     engines: {node: '>=22.0.0'}
 
   es-abstract-get@1.0.0:
@@ -1188,8 +1188,8 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  qs@6.17.1:
-    resolution: {integrity: sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==}
+  qs@6.17.2:
+    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
     engines: {node: '>=0.6'}
 
   rambda@7.5.0:
@@ -1758,7 +1758,7 @@ snapshots:
       call-bound: 1.0.4
       is-array-buffer: 3.0.5
 
-  array-includes@3.2.0:
+  array-includes@3.2.1:
     dependencies:
       call-bind: 1.0.9
       call-bound: 1.0.4
@@ -1821,7 +1821,7 @@ snapshots:
       http-errors: 2.0.1
       iconv-lite: 0.7.3
       on-finished: 2.4.2
-      qs: 6.17.1
+      qs: 6.17.2
       raw-body: 3.0.2
       type-is: 2.1.0
     transitivePeerDependencies:
@@ -1953,7 +1953,7 @@ snapshots:
 
   entities@8.1.0: {}
 
-  ep_plugin_helpers@0.6.12(supports-color@7.2.0):
+  ep_plugin_helpers@0.6.13(supports-color@7.2.0):
     dependencies:
       log4js: 6.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -2134,7 +2134,7 @@ snapshots:
   eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-import-resolver-typescript@3.9.1)(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       '@rtsao/scc': 1.1.0
-      array-includes: 3.2.0
+      array-includes: 3.2.1
       array.prototype.findlastindex: 1.2.6
       array.prototype.flat: 1.3.3
       array.prototype.flatmap: 1.3.3
@@ -2308,7 +2308,7 @@ snapshots:
       once: 1.4.0
       parseurl: 1.3.3
       proxy-addr: 2.0.8
-      qs: 6.17.1
+      qs: 6.17.2
       range-parser: 1.3.0
       router: 2.3.0(supports-color@7.2.0)
       send: 1.2.1(supports-color@7.2.0)
@@ -2815,7 +2815,7 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  qs@6.17.1:
+  qs@6.17.2:
     dependencies:
       es-define-property: 1.0.1
       side-channel: 1.1.1
