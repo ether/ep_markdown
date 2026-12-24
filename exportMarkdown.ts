@@ -473,6 +473,7 @@ const getMarkdownFromAtext = (pad, atext) => {
   // => keeps track of the parents level of indentation
   const lists = []; // e.g. [[1,'bullet'], [3,'bullet'], ...]
   let prevWasListItem = false;
+  let prevWasCodeLine = false;
   for (let i = 0; i < textLines.length; i++) {
     const line = _analyzeLine(textLines[i], attribLines[i], apool);
     const lineContent = getLineMarkdown(line.text, line.aline);
@@ -510,9 +511,12 @@ const getMarkdownFromAtext = (pad, atext) => {
             .join(' ')}* `, lineContent || '\n'); // problem here
       }
     } else {
-      // outside any list
-      pieces.push('\n', lineContent, '\n');
+      // Ordinary pad lines need paragraph separation; consecutive code lines
+      // belong to the same indented block and must retain their exact spacing.
+      if (!prevWasCodeLine || !line.isCodeLine) pieces.push('\n');
+      pieces.push(lineContent, '\n');
     }
+    prevWasCodeLine = line.isCodeLine;
   }
   return pieces.join('');
 };
@@ -523,10 +527,13 @@ const _analyzeLine = (text, aline, apool) => {
   // identify list
   let lineMarker = 0;
   line.listLevel = 0;
+  line.isCodeLine = false;
   if (aline) {
     const opIter = opIterator(aline);
     if (opIter.hasNext()) {
-      let listType = opAttributeValue(opIter.next(), 'list', apool);
+      const firstOp = opIter.next();
+      let listType = opAttributeValue(firstOp, 'list', apool);
+      line.isCodeLine = !listType && opAttributeValue(firstOp, 'heading', apool) === 'code';
       if (listType) {
         lineMarker = 1;
         listType = /([a-z]+)([12345678])/.exec(listType);

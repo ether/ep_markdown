@@ -62,6 +62,46 @@ describe('ep_markdown export (issue #156)', function () {
     });
   });
 
+  describe('code lines', function () {
+    const code = (text: string): any[][] => [
+      ['*', [['heading', 'code']]],
+      [`${text}\n`, []],
+    ];
+
+    it('preserves consecutive code lines without adding blank lines', function () {
+      const md = toMarkdown([
+        ['before\n', []],
+        ...code('const a = 1;'),
+        ...code('const b = 2;'),
+        ['after\n', []],
+      ]);
+      assert.equal(toHtml(md).trim(),
+          '<p>before</p>\n<pre><code>const a = 1;\nconst b = 2;\n</code></pre>\n<p>after</p>');
+    });
+
+    it('preserves an explicitly blank code line inside a code block', function () {
+      const md = toMarkdown([
+        ...code('first'),
+        ...code(''),
+        ...code('last'),
+      ]);
+      assert.equal(toHtml(md).trim(), '<pre><code>first\n\nlast\n</code></pre>');
+    });
+    it('separates a code block from adjacent list items', function () {
+      const md = toMarkdown([
+        ['*', [['list', 'bullet1']]],
+        ['before\n', []],
+        ...code('first'),
+        ...code('second'),
+        ['*', [['list', 'bullet1']]],
+        ['after\n', []],
+      ]);
+      assert.equal(toHtml(md).trim(),
+          '<ul>\n<li>before</li>\n</ul>\n<pre><code>first\nsecond\n</code></pre>\n' +
+          '<ul>\n<li>after</li>\n</ul>');
+    });
+  });
+
   describe('links', function () {
     it('keeps formatting markers out of a link inside a bold line', function () {
       const md = toMarkdown([
