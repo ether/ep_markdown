@@ -179,6 +179,33 @@ describe('ep_markdown export (issue #156)', function () {
       assert.ok(!/<li>[^<]*after list/.test(html), html);
     });
 
+    it('starts a new list at the top level even if its first item is indented', function () {
+      const md = toMarkdown([
+        ['*', [['list', 'bullet1']]],
+        ['previous\n', []],
+        ['paragraph\n', []],
+        ['*', [['list', 'number3']]],
+        ['first\n', []],
+        ['*', [['list', 'number3']]],
+        ['second\n', []],
+      ]);
+      assert.equal(toHtml(md).replace(/\n/g, ''),
+          '<ul><li>previous</li></ul><p>paragraph</p><ol><li>first</li><li>second</li></ol>');
+    });
+
+    it('nests skipped list levels under the nearest parent and returns to siblings', function () {
+      const md = toMarkdown([
+        ['*', [['list', 'bullet1']]],
+        ['parent\n', []],
+        ['*', [['list', 'number3']]],
+        ['child\n', []],
+        ['*', [['list', 'bullet1']]],
+        ['sibling\n', []],
+      ]);
+      assert.equal(toHtml(md).replace(/\n/g, ''),
+          '<ul><li>parent<ol><li>child</li></ol></li><li>sibling</li></ul>');
+    });
+
     it('keeps an ordered list an ordered list', function () {
       const md = toMarkdown([
         ['*', [['list', 'number1']]],

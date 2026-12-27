@@ -464,53 +464,25 @@ const getMarkdownFromAtext = (pad, atext) => {
   // end getLineMarkdown
   const pieces = [];
 
-  // Need to deal with constraints imposed on HTML lists; can
-  // only gain one level of nesting at once, can't change type
-  // mid-list, etc.
-  // People might use weird indenting, e.g. skip a level,
-  // so we want to do something reasonable there.  We also
-  // want to deal gracefully with blank lines.
-  // => keeps track of the parents level of indentation
-  const lists = []; // e.g. [[1,'bullet'], [3,'bullet'], ...]
-  let prevWasListItem = false;
+  // Only actual parent items contribute indentation. A pad can start at any
+  // level or skip levels, but extra indentation in Markdown can start a code block.
+  const listLevels: number[] = [];
   for (let i = 0; i < textLines.length; i++) {
     const line = _analyzeLine(textLines[i], attribLines[i], apool);
     const lineContent = getLineMarkdown(line.text, line.aline);
 
-    // A plain line straight after a list item is a "lazy continuation" in
-    // Markdown and gets swallowed into that item. Close the list with a blank
-    // line first so the paragraph stays a paragraph.
-    if (prevWasListItem && !line.listLevel) pieces.push('\n');
-    prevWasListItem = !!line.listLevel;
-
-    // If we are inside a list
     if (line.listLevel) {
-      // do list stuff
-      let whichList = -1; // index into lists or -1
-      if (line.listLevel) {
-        whichList = lists.length;
-        for (let j = lists.length - 1; j >= 0; j--) {
-          if (line.listLevel <= lists[j][0]) {
-            whichList = j;
-          }
-        }
+      while (listLevels.length && listLevels[listLevels.length - 1] >= line.listLevel) {
+        listLevels.pop();
       }
-
-      // means we are on a deeper level of indentation than the
-      // previous line
-      if (whichList >= lists.length) {
-        lists.push([line.listLevel, line.listTypeName]);
-      }
-
-      if (line.listTypeName === 'number') {
-        pieces.push(`\n${(new Array(line.listLevel * 4))
-            .join(' ')}1. `, lineContent || '\n'); // problem here
-      } else {
-        pieces.push(`\n${(new Array(line.listLevel * 4))
-            .join(' ')}* `, lineContent || '\n'); // problem here
-      }
+      listLevels.push(line.listLevel);
+      const indent = ' '.repeat(listLevels.length * 4 - 1);
+      const marker = line.listTypeName === 'number' ? '1. ' : '* ';
+      pieces.push(`\n${indent}${marker}`, lineContent || '\n');
     } else {
-      // outside any list
+      // A blank line prevents a paragraph becoming a lazy continuation of the list.
+      if (listLevels.length) pieces.push('\n');
+      listLevels.length = 0;
       pieces.push('\n', lineContent, '\n');
     }
   }
