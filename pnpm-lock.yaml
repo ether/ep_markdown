@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ep_plugin_helpers:
-        specifier: ^0.6.14
-        version: 0.6.14(supports-color@7.2.0)
+        specifier: ^0.6.15
+        version: 0.6.15(supports-color@7.2.0)
       express-rate-limit:
         specifier: ^8.0.0 || ^7.0.0
         version: 8.7.6(express@5.3.0(supports-color@7.2.0))(supports-color@7.2.0)
@@ -504,8 +504,8 @@ packages:
     resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
     engines: {node: '>=20.19.0'}
 
-  ep_plugin_helpers@0.6.14:
-    resolution: {integrity: sha512-sgSk4GS0DU1pDSVkd9GxlHcrozEuxYhQKDVvFM2q3KoNeHR7iUeg60HnzVYAJT0zZoP2oH1wtDiC1Hx+vwjJxA==}
+  ep_plugin_helpers@0.6.15:
+    resolution: {integrity: sha512-WUU3Mb8Btdv2KbpPC/e2GvJ0715LTYTJlX2wOx1l4NIV8TY+aYHec649nKfuohVrKo7LgqIBfAlLnT7+iu7Eqw==}
     engines: {node: '>=22.0.0'}
 
   es-abstract-get@1.0.0:
@@ -1972,7 +1972,7 @@ snapshots:
 
   entities@8.1.0: {}
 
-  ep_plugin_helpers@0.6.14(supports-color@7.2.0):
+  ep_plugin_helpers@0.6.15(supports-color@7.2.0):
     dependencies:
       log4js: 6.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
