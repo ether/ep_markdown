@@ -217,7 +217,12 @@ const getMarkdownFromAtext = (pad, atext) => {
   const apool = pad.apool();
   const textLines = atext.text.slice(0, -1).split('\n');
   const attribLines = splitAttributionLines(atext.attribs, atext.text);
-  const tags = ['**', '*', '[]', '~~'];
+  const tags = [
+    ['**', '**'],
+    ['*', '*'],
+    ['<u>', '</u>'],
+    ['~~', '~~'],
+  ];
   const props = ['bold', 'italic', 'underline', 'strikethrough'];
   const anumMap = {};
 
@@ -279,12 +284,12 @@ const getMarkdownFromAtext = (pad, atext) => {
     const openTags = [];
     const emitOpenTag = (i) => {
       openTags.unshift(i);
-      tokens.push({t: 'open', i, v: tags[i]});
+      tokens.push({t: 'open', i, v: tags[i][0]});
     };
 
     const emitCloseTag = (i) => {
       openTags.shift();
-      tokens.push({t: 'close', i, v: tags[i]});
+      tokens.push({t: 'close', i, v: tags[i][1]});
     };
 
     const orderdCloseTags = (tags2close) => {

@@ -73,7 +73,7 @@ describe('Import and Export markdown', function () {
       if (markdown.indexOf('*italic*') === -1) throw new Error('Unable to export italic');
       if (markdown.indexOf('**bold**') === -1) throw new Error('Unable to export bold');
       if (markdown.indexOf('* derp') === -1) throw new Error('Unable to export UL');
-      if (markdown.indexOf('[]underline[]') === -1) {
+      if (markdown.indexOf('<u>underline</u>') === -1) {
         throw new Error('Unable to export underline');
       }
     });
