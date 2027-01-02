@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       ep_plugin_helpers:
-        specifier: ^0.6.15
-        version: 0.6.15(supports-color@7.2.0)
+        specifier: ^0.6.16
+        version: 0.6.16(supports-color@7.2.0)
       express-rate-limit:
         specifier: ^8.0.0 || ^7.0.0
         version: 8.7.6(express@5.3.0(supports-color@7.2.0))(supports-color@7.2.0)
@@ -28,8 +28,8 @@ importers:
         specifier: ^9.39.5
         version: 9.39.5(supports-color@7.2.0)
       eslint-config-etherpad:
-        specifier: ^5.0.4
-        version: 5.0.4(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: ^5.0.5
+        version: 5.0.5(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -109,8 +109,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@isaacs/nonrecursive-glob-match@1.1.14':
-    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@napi-rs/wasm-runtime@0.2.12':
     resolution: {integrity: sha512-ZVWUcfwY4E/yPitQJl481FjFo3K22D6qF0DuFH6Y/nbnE11GY5uguDxZMGXPQ8WQ0128MXQD7TnfHyK4oWoIJQ==}
@@ -504,8 +504,8 @@ packages:
     resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
     engines: {node: '>=20.19.0'}
 
-  ep_plugin_helpers@0.6.15:
-    resolution: {integrity: sha512-WUU3Mb8Btdv2KbpPC/e2GvJ0715LTYTJlX2wOx1l4NIV8TY+aYHec649nKfuohVrKo7LgqIBfAlLnT7+iu7Eqw==}
+  ep_plugin_helpers@0.6.16:
+    resolution: {integrity: sha512-Dix7jeXE1qypqgvYr237n+Z7xLXFXvr1TeSEKIZB+hLpMPQK8sGP4zFqdcA2J/GjK43p1Lg+xjTlu73w0ZYcBw==}
     engines: {node: '>=22.0.0'}
 
   es-abstract-get@1.0.0:
@@ -553,8 +553,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-etherpad@5.0.4:
-    resolution: {integrity: sha512-4R1ayHPd2T+hbR6dMr5XMxGwBrefLqVCApst3ivejbFodOUbefxnzw53C1kXW9q1lkcxEErvVZbLkOlt9TR9Vw==}
+  eslint-config-etherpad@5.0.5:
+    resolution: {integrity: sha512-E9+cUMD2cexc1+ggh3/EYglRJouDBIbrPHF11jnnqZSY/tcE9/A3WN3Ry3Hta/dbiPQaD2mchaPyWN5Gbn3u4g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -872,8 +872,8 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  ignore@7.0.18:
-    resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
+  ignore@7.0.19:
+    resolution: {integrity: sha512-dCpERGuqnM2t8mqY1DeOi3McgAs3IgQvh/VR26Zlh6MAxw8xjhTt3P07W4jSxHltgraoTQ7cGosQpGmvB6by3A==}
     engines: {node: '>= 4'}
 
   import-fresh@3.3.1:
@@ -1082,8 +1082,8 @@ packages:
     resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==}
     engines: {node: '>=18'}
 
-  minimatch@11.0.31:
-    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -1504,7 +1504,7 @@ snapshots:
     dependencies:
       escape-string-regexp: 4.0.0
       eslint: 9.39.5(supports-color@7.2.0)
-      ignore: 7.0.18
+      ignore: 7.0.19
 
   '@eslint-community/eslint-utils@4.10.1(eslint@9.39.5(supports-color@7.2.0))':
     dependencies:
@@ -1568,7 +1568,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@napi-rs/wasm-runtime@0.2.12':
     dependencies:
@@ -1609,7 +1609,7 @@ snapshots:
       '@typescript-eslint/utils': 8.79.0(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.79.0
       eslint: 9.39.5(supports-color@7.2.0)
-      ignore: 7.0.18
+      ignore: 7.0.19
       natural-compare: 1.4.0
       ts-api-utils: 2.5.1(typescript@6.0.3)
       typescript: 6.0.3
@@ -1672,7 +1672,7 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       '@typescript-eslint/visitor-keys': 8.79.0
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.1(typescript@6.0.3)
@@ -1972,7 +1972,7 @@ snapshots:
 
   entities@8.1.0: {}
 
-  ep_plugin_helpers@0.6.15(supports-color@7.2.0):
+  ep_plugin_helpers@0.6.16(supports-color@7.2.0):
     dependencies:
       log4js: 6.9.1(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -2079,7 +2079,7 @@ snapshots:
       eslint: 9.39.5(supports-color@7.2.0)
       semver: 7.8.6
 
-  eslint-config-etherpad@5.0.4(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
+  eslint-config-etherpad@5.0.5(eslint@9.39.5(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
     dependencies:
       '@eslint/eslintrc': 3.3.7(supports-color@7.2.0)
       '@eslint/js': 9.39.5
@@ -2498,7 +2498,7 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  ignore@7.0.18: {}
+  ignore@7.0.19: {}
 
   import-fresh@3.3.1:
     dependencies:
@@ -2711,9 +2711,9 @@ snapshots:
     dependencies:
       mime-db: 1.54.0
 
-  minimatch@11.0.31:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   minimatch@3.1.5:

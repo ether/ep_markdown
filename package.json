@@ -12,7 +12,7 @@
     "url": "https://github.com/ether/ep_markdown.git"
   },
   "dependencies": {
-    "ep_plugin_helpers": "^0.6.15",
+    "ep_plugin_helpers": "^0.6.16",
     "markdown-it": "^15.3.0"
   },
   "contributors": [],
@@ -25,7 +25,7 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
     "eslint": "^9.39.5",
-    "eslint-config-etherpad": "^5.0.4",
+    "eslint-config-etherpad": "^5.0.5",
     "typescript": "~6.0.3"
   },
   "scripts": {
